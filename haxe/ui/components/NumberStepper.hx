@@ -119,7 +119,9 @@ private class PosBehaviour extends DataBehaviour {
         }
         _value = preciseValue;
 
-        if (!stepper._typing) {
+        var typing = stepper._typing;
+        stepper._typing = false;
+        if (!typing) {
             var stringValue = StringUtil.padDecimal(preciseValue, stepper.precision);
             var value:TextField = stepper.findComponent("value", TextField);
             var caretIndex = value.caretIndex;
@@ -302,11 +304,10 @@ private class Events extends haxe.ui.events.Events {
             _autoCorrectTimer = new Timer(_stepper.autoCorrectInterval, onAutoCorrectTimer);
         } else {
             var newValue = ValueHelper.validateValue(_stepper);
-            if (newValue != null) {
+            if (newValue != null && newValue != _stepper.pos) {
                 // Apply the value, but leave the text alone until the user is done typing.
                 _stepper._typing = true;
                 _stepper.pos = newValue;
-                _stepper._typing = false;
             }
         }
     }
