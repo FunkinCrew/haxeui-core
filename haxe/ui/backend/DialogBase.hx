@@ -207,12 +207,20 @@ class DialogBase extends Box implements Draggable {
         var w:Float = this.width * Toolkit.scaleX;
         var h:Float = this.height * Toolkit.scaleY;
         var t:Float = resizeTolerance * Toolkit.scale;
-        if (mx < 0 || my < 0 || mx > w || my > h || !isTopmostAt(e.screenX, e.screenY)) {
+        if (mx < 0 || my < 0 || mx > w || my > h) {
             setResizeEdges(false, false, false, false);
             return;
         }
         var vertical:Bool = canResizeVertically();
-        setResizeEdges(vertical && my <= t, mx >= w - t, vertical && my >= h - t, mx <= t);
+        var n:Bool = vertical && my <= t;
+        var east:Bool = mx >= w - t;
+        var s:Bool = vertical && my >= h - t;
+        var west:Bool = mx <= t;
+        if ((n || east || s || west) && !isTopmostAt(e.screenX, e.screenY)) {
+            setResizeEdges(false, false, false, false);
+            return;
+        }
+        setResizeEdges(n, east, s, west);
     }
 
     private function isTopmostAt(x:Float, y:Float):Bool {

@@ -87,7 +87,7 @@ class Component extends ComponentImpl
     }
 
     public var componentTabIndex:Int = 0;
-    
+
     //***********************************************************************************************************
     // Construction
     //***********************************************************************************************************
@@ -331,9 +331,9 @@ class Component extends ComponentImpl
 
     /**
      * Adds a component to the end of this component's display list.
-     * 
+     *
      * If this component already has children, the given component is added in front of the other children.
-     * 
+     *
      * @param child The child component to add to this component.
      * @return The added component.
      */
@@ -387,7 +387,7 @@ class Component extends ComponentImpl
 
     /**
      * Returns `true` if the given component is a child of this component, `false` otherwise.
-     * 
+     *
      * @param child The child component to check against.
      * @return Is the child component a child of this component?
      */
@@ -404,15 +404,15 @@ class Component extends ComponentImpl
         });
         return contains;
     }
-    
+
     /**
      * Inserts a child component after `index` children, effectively adding it "in front" of `index` children, and "behind" the rest.
-     * 
-     * If `index` is below every other child's index, the added component will render behind this component's children.  
+     *
+     * If `index` is below every other child's index, the added component will render behind this component's children.
      * If `index` is above every other child's index, the added component will render in front of this component's children.
-     * 
+     *
      * For example, inserting a child into a `VBox` at `index = 0` will place it at the top, "behind" all other children
-     * 
+     *
      * @param child The child component to add to this component.
      * @param index The index at which the child component should be added.
      * @return The added component.
@@ -468,7 +468,7 @@ class Component extends ComponentImpl
 
     /**
      * Removes a child component from this component's display list, and returns it.
-     * 
+     *
      * @param child The child component to remove from this component.
      * @param dispose Decides whether or not the child component should be destroyed too.
      * @param invalidate If `true`, the child component updates itself after the removal.
@@ -536,7 +536,7 @@ class Component extends ComponentImpl
     // for things like haxeui-flixel that imposes states (and state switches) that have to be
     // managed by haxeui's "screen" - this can mean when a state switch occurs it will try to
     // dispose of all objects, which usually is fine, but in some cases its not what is wanted
-    // for example: Dialog.destroyOnClose = false. Although quite flixel specific, there may be use for 
+    // for example: Dialog.destroyOnClose = false. Although quite flixel specific, there may be use for
     // it in other, new, backends at some point (though currently no other backends have "states", so
     // its not needed)
     @:noCompletion
@@ -544,7 +544,7 @@ class Component extends ComponentImpl
 
     /**
      * Removes this component from memory.
-     * 
+     *
      * Calling methods/using fields on this component after calling `disposeComponent`
      * is undefined behaviour, and could result in a null pointer exception/`x` is null exceptions.
      */
@@ -593,10 +593,10 @@ class Component extends ComponentImpl
         }
         parentComponent = null;
     }
-    
+
     /**
      * Removes the child component at index `index` from this component's display list, and returns it.
-     * 
+     *
      * @param index The index of the child component to remove from this component.
      * @param dispose Decides whether or not the child component should be destroyed too.
      * @param invalidate If `true`, the child component updates itself after the removal.
@@ -631,7 +631,7 @@ class Component extends ComponentImpl
         if (child == null) {
             return null;
         }
-        
+
         if (dispose == true) {
             child._isDisposed = true;
             child.removeAllComponents(true);
@@ -649,7 +649,7 @@ class Component extends ComponentImpl
             child.destroyComponent();
             child.unregisterEventsInternal();
         }
-        
+
         assignPositionClasses(invalidate);
         if (invalidate == true) {
             invalidateComponentLayout();
@@ -721,7 +721,7 @@ class Component extends ComponentImpl
     }
 
     /**
-     * Iterates over the children components and calls `callback()` on each of them, recursively. 
+     * Iterates over the children components and calls `callback()` on each of them, recursively.
      * The children's children are also included in the walking, and so are those children's children...
      *
      * @param callback a callback that receives one component, and returns whether the walking should continue or not.
@@ -746,7 +746,7 @@ class Component extends ComponentImpl
 
     /**
      * Removes all child component from this component's display tree.
-     * 
+     *
      * @param dispose Decides whether or not the child component should be destroyed too.
      */
     @:dox(group = "Display tree related properties and methods")
@@ -757,7 +757,7 @@ class Component extends ComponentImpl
                 return;
             }
         }
-        
+
         if (_children != null) {
             while (_children.length > 0) {
                 if (dispose) {
@@ -785,7 +785,7 @@ class Component extends ComponentImpl
 
     /**
      * Finds a specific child in this components display tree (recursively if desired) and can optionally cast the result.
-     * 
+     *
      * @param criteria The criteria by which to search, the interpretation of this is defined using `searchType` (the default search type is `id`).
      * @param type The component class you wish to cast the result to (defaults to `null`).
      * @param recursive Whether to search this components children and all its children's children till it finds a match (the default depends on the `searchType` param. If `searchType` is `id` the default is *true* otherwise it is `false`)
@@ -823,7 +823,7 @@ class Component extends ComponentImpl
 
     /**
      * Finds all components with a specific style in this components display tree.
-     * 
+     *
      * @param styleName The style name to search for
      * @param type The component class you wish to cast the result to (defaults to `null`, which means casting to the default, `Component` type).
      * @param maxDepth how many children "deep" should the search go to find components. defaults to `5`.
@@ -848,7 +848,7 @@ class Component extends ComponentImpl
                 }
             }
         }
-        
+
         for (child in childComponents) {
             var match = true;
             if (styleName != null && child.hasClass(styleName) == false) {
@@ -879,14 +879,14 @@ class Component extends ComponentImpl
                 }
             }
     }
-        
+
         return r;
     }
 
     @:dox(group = "Display tree related properties and methods")
     /**
      * Finds a specific parent in this components display tree and can optionally cast the result
-     * 
+     *
      * @param criteria The criteria by which to search, the interpretation of this is defined using `searchType` (the default search type is `id`)
      * @param type The component class you wish to cast the result to (defaults to `null`)
      * @param searchType Allows you specify how to consider a parent a match (defaults to `id`), can be either: **`id`** - The first component that has the id specified in `criteria` will be considered a match, *or*, **`css`** - The first component that contains a style name specified by `criteria` will be considered a match
@@ -908,7 +908,7 @@ class Component extends ComponentImpl
 
     /**
       Whether or not a point is inside this components bounds
- 
+
       *Note*: `left` and `top` must be stage (screen) co-ords
      **/
      @:dox(group = "Size related properties and methods")
@@ -922,10 +922,10 @@ class Component extends ComponentImpl
 
      /**
      * Lists components under a specific point in global, screen coordinates.
-     * 
-     * Note: this function will return *every single* components at a specific point, 
-     * even if they have no backgrounds, or haven't got anything drawn onto them. 
-     * 
+     *
+     * Note: this function will return *every single* components at a specific point,
+     * even if they have no backgrounds, or haven't got anything drawn onto them.
+     *
      * @param screenX The global, on-screen `x` position of the point to check for components under
      * @param screenY The global, on-screen `y` position of the point to check for components under
      * @param type Used to filter all components that aren't of a specific type. `null` by default, which means no filter is applied.
@@ -934,30 +934,33 @@ class Component extends ComponentImpl
     public function findComponentsUnderPoint<T:Component>(screenX:Float, screenY:Float, type:Class<T> = null):Array<Component> {
         var c:Array<Component> = [];
         if (hitTest(screenX, screenY, false)) {
-            for (child in childComponents) {
-                if (child.hitTest(screenX, screenY, false)) {
-                    var match = true;
-                    if (type != null && isOfType(child, type) == false) {
-                        match = false;
-                    }
-                    if (match == true) {
-                        c.push(child);
-                    }
-                    c = c.concat(child.findComponentsUnderPoint(screenX, screenY, type));
-                }
-            }
+            collectComponentsUnderPoint(screenX, screenY, type, c);
         }
         return c;
     }
 
     /**
+     * Collects all components under a specific point in global, screen coordinates.
+     */
+    private function collectComponentsUnderPoint<T:Component>(screenX:Float, screenY:Float, type:Class<T>, result:Array<Component>) {
+        for (child in childComponents) {
+            if (child.hitTest(screenX, screenY, false)) {
+                if (type == null || isOfType(child, type) == true) {
+                    result.push(child);
+                }
+                child.collectComponentsUnderPoint(screenX, screenY, type, result);
+            }
+        }
+    }
+
+    /**
      * Finds out if there is a component under a specific point in global coordinates.
-     * 
+     *
      * @param screenX The global, on-screen `x` position of the point to check for components under
      * @param screenY The global, on-screen `y` position of the point to check for components under
      * @param type Used to filter all components that aren't of a specific type. `null` by default, which means no filter is applied.
      * @return `true` if there is a component that overlaps the global position `(x, y)`, `false` otherwise.
-     */ 
+     */
     public function hasComponentUnderPoint<T:Component>(screenX:Float, screenY:Float, type:Class<T> = null):Bool {
         var b = false;
         if (hitTest(screenX, screenY, false)) {
@@ -982,7 +985,7 @@ class Component extends ComponentImpl
         }
         return b;
     }
-    
+
     /**
      * Gets the index of `child` under this component. Returns `-1` if `child` isn't a child of this component.
      * @param child The child to get the index of.
@@ -1091,7 +1094,7 @@ class Component extends ComponentImpl
             }
         }
     }
-    
+
     // we want to invalidate all child components the first time we are showing a component
     // this isnt needed all the time (hence why we dont want to recursively invalidate every time)
     // but avoids layout issues when sub components are being added (cloned) as hidden and later shown
@@ -1144,7 +1147,7 @@ class Component extends ComponentImpl
             }
         }
     }
-    
+
     /**
      * Applies a fade effect which turns this component from invisible to visible.
      * @param onEnd A function to dispatch when the fade completes
@@ -1251,7 +1254,7 @@ class Component extends ComponentImpl
 
     /**
      * A custom style object that will applied to this component after any css rules have been matched and applied.
-     * 
+     *
      * Use this when modifying this component's style through code.
      */
     @:dox(group = "Style related properties and methods")
@@ -1273,10 +1276,10 @@ class Component extends ComponentImpl
     private var classes:Array<String> = [];
 
     private var cascadeActive:Bool = false;
-    
+
     /**
      * Adds a `css` class name to this component.
-     * 
+     *
      * @param name The `css` class name.
      * @param invalidate Should this component update after adding the class?
      * @param recursive When enabled, recursively adds the class to this component's children.
@@ -1299,7 +1302,7 @@ class Component extends ComponentImpl
 
     /**
      * Adds multiple `css` class names to this component.
-     * 
+     *
      * @param names The `css` class names.
      * @param invalidate Should this component update after adding the class?
      * @param recursive When enabled, recursively adds the class to this component's children.
@@ -1329,7 +1332,7 @@ class Component extends ComponentImpl
 
     /**
      * Removes a `css` class name from this component.
-     * 
+     *
      * @param name The `css` class name.
      * @param invalidate Should this component update after adding the class?
      * @param recursive When enabled, recursively adds the class to this component's children.
@@ -1352,7 +1355,7 @@ class Component extends ComponentImpl
 
     /**
      * Removes multiple `css` class names from this component.
-     * 
+     *
      * @param names The `css` class names.
      * @param invalidate Should this component update after adding the class?
      * @param recursive When enabled, recursively adds the class to this component's children.
@@ -1392,7 +1395,7 @@ class Component extends ComponentImpl
 
     /**
      * Swaps a `css` class with another `css` class.
-     * 
+     *
      * @param classToAdd The `css` class name to add.
      * @param classToRemove The `css` class name to remove.
      * @param invalidate Should this component update after adding the class?
@@ -1602,7 +1605,7 @@ class Component extends ComponentImpl
     @:noCompletion private var _includeInLayout:Bool = true;
     /**
      * Whether to use this component as part of its part layout
-     * 
+     *
      * Note*: invisible components are not included in parent layouts
      */
     @:dox(group = "Layout related properties and methods")
@@ -1796,7 +1799,7 @@ class Component extends ComponentImpl
 
     /**
      * Adds multiple components from `parent`, which name can be found in `list`.
-     * 
+     *
      * @param parent The parent component. to add from.
      * @param list The name list to check against.
      */
@@ -1818,12 +1821,12 @@ class Component extends ComponentImpl
      * Utility property to add a single `AnimationEvent.START` event
      */
     @:event(AnimationEvent.START)       public var onAnimationStart:AnimationEvent->Void;
-    
+
     /**
      * Utility property to add a single `AnimationEvent.FRAME` event
      */
     @:event(AnimationEvent.FRAME)       public var onAnimationFrame:AnimationEvent->Void;
-    
+
     /**
      * Utility property to add a single `AnimationEvent.END` event
      */
@@ -1843,7 +1846,7 @@ class Component extends ComponentImpl
      * Utility property to add a single `MouseEvent.MOUSE_OUT` event
      */
     @:event(MouseEvent.MOUSE_OUT)       public var onMouseOut:MouseEvent->Void;
-    
+
     /**
      * Utility property to add a single `MouseEvent.DBL_CLICK` event
      */
@@ -1934,12 +1937,12 @@ class Component extends ComponentImpl
         if (behaviours != null) {
             behaviours.validateData();
         }
-        
+
         if (_compositeBuilder != null) {
             _compositeBuilder.validateComponentData();
         }
     }
-    
+
     /**
      * Return true if the size has changed.
      */
@@ -1955,7 +1958,7 @@ class Component extends ComponentImpl
         if (_componentWidth != _actualWidth || _componentHeight != _actualHeight) {
             _actualWidth = _componentWidth;
             _actualHeight = _componentHeight;
-            
+
             enforceSizeConstraints();
 
             if (parentComponent != null) {
@@ -1983,7 +1986,7 @@ class Component extends ComponentImpl
             if (style.minWidth != null && _componentWidth < style.minWidth) {
                 _componentWidth = _actualWidth = _width = style.minWidth;
             }
-            
+
             // enforce max width
             if (style.maxWidth != null && style.maxPercentWidth == null && _componentWidth > style.maxWidth) {
                 _componentWidth = _actualWidth = _width = style.maxWidth;
@@ -2005,12 +2008,12 @@ class Component extends ComponentImpl
                     _componentWidth = _actualWidth = _width = max;
                 }
             }
-            
+
             // enforce min height
             if (style.minHeight != null && _componentHeight < style.minHeight) {
                 _componentHeight = _actualHeight = _height = style.minHeight;
             }
-            
+
             // enforce max height
             if (style.maxHeight != null && style.maxPercentHeight == null && _componentHeight > style.maxHeight) {
                 _componentHeight = _actualHeight = _height = style.maxHeight;
@@ -2114,7 +2117,7 @@ class Component extends ComponentImpl
         return invalidate;
     }
 
-    @:noCompletion 
+    @:noCompletion
     private var _pauseAnimationStyleChanges:Bool = false;
     private override function applyStyle(style:Style) {
         super.applyStyle(style);
@@ -2217,7 +2220,7 @@ class Component extends ComponentImpl
             }
             handleFrameworkProperty("allowMouseInteraction", false);
         }
-        
+
         if (style.includeInLayout != null) {
             this.includeInLayout = style.includeInLayout;
         }
@@ -2280,7 +2283,7 @@ class Component extends ComponentImpl
     //***********************************************************************************************************
     // Clonable
     //***********************************************************************************************************
-    
+
     /**
      * Gets a complete copy of this component.
      * @return A new component, similar to this one.
@@ -2317,7 +2320,7 @@ class Component extends ComponentImpl
         }
         return (componentClipRect != null);
     }
-    
+
     //***********************************************************************************************************
     // Properties
     //***********************************************************************************************************
